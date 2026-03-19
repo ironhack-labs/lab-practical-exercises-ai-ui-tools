@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Tools - Modo Oscuro Funcional</title>
+    <!-- Importamos fuente moderna e iconos (usando una librería ligera para el icono de sol/luna) -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* --- 1. CONFIGURACIÓN DE COLORES (CSS Variables) --- */
+      :root {
+        --bg-body: #f3f4f6; /* Fondo claro */
+        --bg-card: #ffffff; /* Tarjetas blancas */
+        --text-main: #1f2937; /* Texto casi negro */
+        --text-muted: #4b5563; /* Texto gris */
+        --primary: #4f46e5; /* Color principal (Indigo) */
+        --shadow-soft: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+      }
+
+      /* Estilos para cuando se activa la clase .dark-theme en el body */
+      body.dark-theme {
+        --bg-body: #111827; /* Fondo oscuro (casi negro) */
+        --bg-card: #1f2937; /* Tarjetas gris oscuro */
+        --text-main: #f9fafb; /* Texto blanco */
+        --text-muted: #d1d5db; /* Texto gris claro */
+        --primary: #818cf8; /* Indigo más suave para el brillo */
+      }
+
+      /* --- 2. ESTILOS GENERALES --- */
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        transition:
+          background-color 0.4s ease,
+          color 0.4s ease;
+      }
+
+      body {
+        font-family: 'Inter', sans-serif;
+        background-color: var(--bg-body);
+        color: var(--text-main);
+        line-height: 1.6;
+      }
+
+      /* --- 3. HEADER Y NAVEGACIÓN --- */
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        background: rgba(255, 255, 255, 0.8); /* Vidrio esmerilado */
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        padding: 1rem 0;
+      }
+
+      body.dark-theme header {
+        background: rgba(
+          31,
+          41,
+          55,
+          0.8
+        ); /* Fondo oscuro con vidrio en modo noche */
+        border-bottom-color: rgba(255, 255, 255, 0.1);
+      }
+
+      .container {
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: 0 1.5rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .logo {
+        font-size: 1.5rem;
+        font-weight: 800;
+        color: var(--primary);
+        text-decoration: none;
+        letter-spacing: -0.5px;
+      }
+
+      nav ul {
+        list-style: none;
+        display: flex;
+        gap: 2rem;
+      }
+      nav a {
+        text-decoration: none;
+        font-weight: 600;
+        color: var(--text-main);
+        transition: color 0.3s;
+        font-size: 1rem;
+      }
+      nav a:hover {
+        color: var(--primary);
+      }
+
+      /* --- BOTÓN DE CAMBIO DE TEMA (SOL/LUNA) --- */
+      .theme-btn {
+        background: transparent;
+        border: 2px solid rgba(0, 0, 0, 0.1);
+        border-radius: 50%;
+        width: 45px;
+        height: 45px;
+        cursor: pointer;
+        font-size: 1.2rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.3s ease;
+      }
+
+      .theme-btn:hover {
+        transform: rotate(15deg); /* Efecto visual al pasar el mouse */
+        border-color: var(--primary);
+        color: var(--primary);
+      }
+
+      body.dark-theme .theme-btn {
+        border-color: rgba(255, 255, 255, 0.1);
+      }
+
+      /* --- 4. HERO SECTION --- */
+      .hero {
+        padding: 6rem 0;
+        text-align: center;
+      }
+
+      h1 {
+        font-size: 3.5rem;
+        line-height: 1.1;
+        margin-bottom: 1.5rem;
+        color: var(--text-main);
+      }
+      p.subtitle {
+        font-size: 1.2rem;
+        color: var(--text-muted);
+        max-width: 600px;
+        margin: 0 auto 3rem;
+      }
+
+      .btn-cta {
+        background-color: var(--primary);
+        color: white;
+        padding: 1rem 2.5rem;
+        border-radius: 99px;
+        font-weight: 700;
+        text-decoration: none;
+        box-shadow: 0 4px 14px rgba(79, 70, 229, 0.3);
+        transition: transform 0.2s ease;
+      }
+
+      .btn-cta:hover {
+        transform: scale(1.05);
+      }
+
+      /* --- 5. CARDS DE FUNCIONALIDAD --- */
+      .grid-container {
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: 2rem 1.5rem;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 2rem;
+      }
+
+      .card {
+        background-color: var(--bg-card); /* Fondo diferente al body */
+        padding: 2rem;
+        border-radius: 20px;
+        text-align: center;
+        transition:
+          transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
+          box-shadow 0.4s ease;
+        border: 1px solid rgba(0, 0, 0, 0.05);
+      }
+
+      body.dark-theme .card {
+        border-color: rgba(255, 255, 255, 0.05);
+      }
+
+      .card:hover {
+        transform: translateY(-8px); /* Se levanta */
+        box-shadow: var(--shadow-soft);
+      }
+
+      .card-icon {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+        display: block;
+        transition: transform 0.4s ease;
+      }
+      .card:hover .card-icon {
+        transform: rotate(10deg) scale(1.1);
+      } /* Icono gira */
+
+      h3 {
+        font-size: 1.4rem;
+        margin-bottom: 0.5rem;
+        color: var(--text-main);
+      }
+      p.desc {
+        color: var(--text-muted);
+        font-size: 0.95rem;
+      }
+    </style>
+  </head>
+
+  <!-- NOTA IMPORTANTE: El body no tiene clase 'dark-theme' inicialmente, empieza en modo claro -->
+  <body>
+    <header>
+      <div class="container">
+        <a href="#" class="logo">AI Tools.</a>
+
+        <!-- Menú de navegación (simplificado) -->
+        <nav>
+          <ul>
+            <li><a href="#">Inicio</a></li>
+            <li><a href="#">Características</a></li>
+
+            <!-- BOTÓN TOGGLE: Click para cambiar entre Sol y Luna -->
+            <button class="theme-btn" id="toggleBtn" onclick="toggleTheme()">
+              🌙
+            </button>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <section class="hero">
+      <h1>Herramientas para tu Workflow</h1>
+      <p class="subtitle">
+        Aumenta tu productividad con IA. Copia el código, edita y crea algo
+        increíble hoy mismo.
+      </p>
+      <a href="#" class="btn-cta">Empezar Ahora</a>
+    </section>
+
+    <section class="grid-container" id="features">
+      <!-- Tarjeta 1 -->
+      <div class="card">
+        <span class="card-icon">⚡️</span>
+        <h3>Velocidad Extrema</h3>
+        <p class="desc">
+          Procesamiento instantáneo sin latencia. Optimizado para máxima
+          rapidez.
+        </p>
+      </div>
+
+      <!-- Tarjeta 2 -->
+      <div class="card">
+        <span class="card-icon">🛡️</span>
+        <h3>Totalmente Seguro</h3>
+        <p class="desc">
+          Tus datos son privados y encriptados de punta a punta.
+        </p>
+      </div>
+
+      <!-- Tarjeta 3 -->
+      <div class="card">
+        <span class="card-icon">🎨</span>
+        <h3>Diseño Moderno</h3>
+        <p class="desc">
+          Interfaz limpia y adaptable a cualquier dispositivo móvil.
+        </p>
+      </div>
+    </section>
+
+    <!-- SCRIPT DE LÓGICA PARA EL MODO OSCURO -->
+    <script>
+      function toggleTheme() {
+        // Seleccionamos el elemento <body>
+        const body = document.body;
+        const btn = document.getElementById('toggleBtn');
+
+        // Si el body tiene la clase 'dark-theme', la quitamos (Modo Día)
+        if (body.classList.contains('dark-theme')) {
+          body.classList.remove('dark-theme');
+          btn.textContent = '🌙'; // Icono de luna
+        } else {
+          // Sino, le añadimos la clase (Modo Noche)
+          body.classList.add('dark-theme');
+          btn.textContent = '☀️'; // Icono de sol
+        }
+      }
+    </script>
+  </body>
+</html>
