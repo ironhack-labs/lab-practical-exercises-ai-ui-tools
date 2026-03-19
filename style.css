@@ -1,0 +1,196 @@
+:root {
+    --spotify-green: #1DB954;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+body {
+    max-width: 2000px;
+    margin: 0 auto;
+}
+
+header {
+    background-image: url('images/landing.jpg');
+    background-size: 100% 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+    height: 1100px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    height: 80px;
+    background-color: white;
+    position: relative;
+    z-index: 10;
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+}
+
+.logo {
+    height: 80px;
+}
+
+.links-container {
+    display: flex;
+    gap: 20px;
+}
+
+.nav-link {
+    margin: 0 10px;
+    text-decoration: none;
+    color: black;
+    font-size: 24px;
+}
+
+.nav-link:hover {
+    color: var(--spotify-green);
+    cursor: pointer;
+}
+
+.header-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    flex: 1;
+    text-align: center;
+}
+
+.header-content h1 {
+    color: white;
+    font-size: 90px;
+    margin: 0;
+    max-width: 1000px;
+}
+
+.header-content p {
+    color: white;
+    font-size: 38px;
+    margin-top: 20px;
+    margin-bottom: 0;
+    max-width: 900px;
+}
+main {
+    background-color: white;
+}
+
+.features-section {
+    padding: 60px 20px;
+    text-align: center;
+}
+
+.features-section h2 {
+    color: black;
+    font-size: 62px;
+    margin: 0 auto 150px;
+    width: fit-content;
+    border-bottom: 4px solid var(--spotify-green);
+    padding-bottom: 10px;
+}
+
+.features-container {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+}
+
+.feature-item {
+    flex: 1;
+    text-align: center;
+    min-width: 350px;
+}
+
+.feature-icon {
+    height: 180px;
+    margin-bottom: 20px;
+}
+
+.feature-item h3 {
+    color: var(--spotify-green);
+    font-size: 45px;
+    margin: 20px 0 10px;
+}
+
+.feature-item p {
+    color: #333;
+    font-size: 35px;
+    margin: 50px auto 0;
+    max-width: 450px;
+}
+
+.premium-section {
+    background-color: var(--spotify-green);
+    height: 1000px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0 50px;
+}
+
+.premium-left, .premium-center, .premium-right {
+    flex: 1; /* Ahora las 3 columnas miden exactamente lo mismo */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+}
+
+.premium-left {
+    align-items: flex-start;
+    padding-left: 80px;
+}
+
+.premium-left h2 {
+    font-size: 35px;
+    color: white;
+    margin-top: 40px;
+    border-bottom: 4px solid white;
+    padding-top: 20px;
+    padding-bottom: 10px;
+    letter-spacing: 4px;
+}
+
+.premium-item h3 {
+    font-size: 34px;
+    color: white;
+    margin: 40px 0;
+    white-space: nowrap;
+}
+
+.premium-item p {
+    font-size: 32px;
+    color: white;
+    max-width: 450px;
+}
+
+.premium-center {
+    flex: 0.5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.premium-icon-center {
+    height: 200px;
+}
+
+.premium-right {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.premium-app-image {
+    height: 750px;
+}
